@@ -1,0 +1,58 @@
+{
+  "hardware": {
+    "gpus": "8x NVIDIA CMP 170HX (GA100 SM80, 8 GB HBM2e/card, 64 GB total)",
+    "topology": "TP=4 x PP=2 (PP=20,20), PCIe Gen4 P2P CE-ring",
+    "max_model_len": 131072,
+    "kv_cache_dtype": "fp8_ds_mla",
+    "kv_pool_tokens_1214": 2410000,
+    "engram_offload": "188.8 GiB host-SSD os.pread (L01 & L14, 32 threads/rank)",
+    "hbm2e_clock_mhz": 1728
+  },
+  "dspark_arms": [
+    {
+      "arm": "DeepSeek-V4.1-Flash-1017-RE (BF16-folded T=1)",
+      "quant_flavor": "hyb6mx",
+      "routed_bpw": 3.1875,
+      "power_limit_w_per_gpu": 200,
+      "pool_power_w": 1600,
+      "c1": { "tok_s": 257.5, "tau": 3.67 },
+      "c4": { "tok_s": 617.9, "tau": 3.59 },
+      "c8": { "tok_s": 874.1, "tau": 3.31 }
+    },
+    {
+      "arm": "DeepSeek-V4.1-Flash-1017 (Stock)",
+      "quant_flavor": "hyb6mx",
+      "routed_bpw": 3.1875,
+      "power_limit_w_per_gpu": 200,
+      "pool_power_w": 1600,
+      "c1": { "tok_s": 257.1, "tau": 3.67 },
+      "c4": { "tok_s": 632.7, "tau": 3.64 },
+      "c8": { "tok_s": 855.8, "tau": 3.22 }
+    },
+    {
+      "arm": "DeepSeek-V4.1-Flash-1214 + S4b Unified DSpark Drafter",
+      "quant_flavor": "mxfp4-1214",
+      "routed_bpw": 4.25,
+      "drafter_overlay": "overlay-s4b-drafter.safetensors",
+      "c8_draft_accept_pct": 65.1,
+      "c8_draft_accept_lift_pp": 4.5,
+      "power_limit_w_per_gpu": 180,
+      "pool_power_w": 1440,
+      "c1": { "tok_s": 294.4, "tau": 3.88 },
+      "c4": { "tok_s": 677.5, "tau": 3.85 },
+      "c8": { "tok_s": 892.2, "tau": 3.51 }
+    },
+    {
+      "arm": "DeepSeek-V4.1-Flash-1214 + Stock Drafter",
+      "quant_flavor": "mxfp4-1214",
+      "routed_bpw": 4.25,
+      "drafter_overlay": null,
+      "c8_draft_accept_pct": 60.5,
+      "power_limit_w_per_gpu": 200,
+      "pool_power_w": 1600,
+      "c1": { "tok_s": 294.9, "tau": 3.91 },
+      "c4": { "tok_s": 718.5, "tau": 3.86 },
+      "c8": { "tok_s": 957.2, "tau": 3.41 }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "dsv41-cmp170hx-serving: Unified 8x NVIDIA CMP 170HX Serving Stack for DeepSeek-V4.1-Flash (1017-RE & 1214 Native MXFP4)"
+message: "If you use this serving stack or its benchmarks, please cite this repository and its upstream foundations."
+type: software
+authors:
+  - alias: repeaterdroid
+repository-code: "https://github.com/repeaterdroid/dsv41-cmp170hx-serving"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-20"

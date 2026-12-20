@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsv41-loop"
+version = "0.1.0"
+description = "Recurrent-depth loop & LoopCD-Hidden plugin for DeepSeek-V4.1 in vLLM"
+requires-python = ">=3.10"
+
+[project.entry-points."vllm.general_plugins"]
+dsv41_loop = "dsv41_loop.plugin:register"
+
+[tool.setuptools.packages.find]
+include = ["dsv41_loop*"]

@@ -1,0 +1,33 @@
+# Local configuration & secrets (copied from .env.example on first run)
+.env
+.env.local
+.env.bak*
+*.bak*
+*.orig
+
+# Checkpoints (~680 GiB), 1214 views, and downloaded adapter weights
+models/
+adapters/
+# Keep patched plugin and engine files (patches/**/models/) tracked
+!patches/**/models/
+
+# Virtual environments & upstream source checkouts
+venv/
+vllm-src/
+
+# Server output, pid, lock, and runtime cache directories
+logs/
+cache/
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+
+# Container image build output and temporary benchmark scratch directories
+docker/out/
+docker/native/
+bench/.cache/
+bench/out/
+bench/results/*/
+patches/native/hiacc/build/

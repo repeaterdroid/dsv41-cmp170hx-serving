@@ -1,0 +1,116 @@
+{
+  "label": "1017_re_hyb6mx_baseline_graft0",
+  "model": "dsv41-flash",
+  "timestamp": "2026-12-16T12:39:26-0800",
+  "canaries": {
+    "code_tarjan": {
+      "pass": true,
+      "completion_tokens": 256,
+      "decode_tok_s": 258.89,
+      "text_head": "```python\nfrom typing import List, Dict, Hashable\n\n\ndef tarjan_scc(graph: Dict[Hashable, List[Hashable]]) -> List[List[Hashable]]:\n    \"\"\"\n    Compute strongly connected components using Tarjan's algorithm\n    with an iterative DFS to avoid",
+      "text_full": "```python\nfrom typing import List, Dict, Hashable\n\n\ndef tarjan_scc(graph: Dict[Hashable, List[Hashable]]) -> List[List[Hashable]]:\n    \"\"\"\n    Compute strongly connected components using Tarjan's algorithm\n    with an iterative DFS to avoid recursion depth limits.\n\n    Args:\n        graph: adjacency list mapping each node to a list of neighbors.\n               Nodes that appear only as neighbors are treated as having\n               no outgoing edges.\n\n    Returns:\n        A list of SCCs, each SCC being a list of nodes.\n    \"\"\"\n    # Collect all nodes (including those only appearing as neighbors)\n    nodes = set(graph.keys())\n    for neighbors in graph.values():\n        nodes.update(neighbors)\n\n    index_counter = 0\n    indices: Dict[Hashable, int] = {}\n    lowlinks: Dict[Hashable, int] = {}\n    on_stack: Dict[Hashable, bool] = {}\n    stack: List[Hashable] = []\n    sccs: List[List[Hashable]] = []\n\n    for start in nodes:\n        if start in indices:\n            continue\n\n        # Each frame: (node, iterator over neighbors, parent)\n        # We use an explicit stack of frames"
+    },
+    "math_CRT": {
+      "pass": false,
+      "completion_tokens": 384,
+      "decode_tok_s": 342.6,
+      "text_head": "Let's solve the system step-by-step.\n\nWe have:\n\n1. \\( x \\equiv 2 \\pmod{3} \\)  \n2. \\( x \\equiv 3 \\pmod{5} \\)  \n3. \\( x \\equiv 2 \\pmod{7} \\)  \n4. \\( x \\equiv 4 \\pmod{11} \\)\n\n---\n\n### Step 1: Combine first two congruences\nFrom \\( x \\equiv 2 \\p",
+      "text_full": "Let's solve the system step-by-step.\n\nWe have:\n\n1. \\( x \\equiv 2 \\pmod{3} \\)  \n2. \\( x \\equiv 3 \\pmod{5} \\)  \n3. \\( x \\equiv 2 \\pmod{7} \\)  \n4. \\( x \\equiv 4 \\pmod{11} \\)\n\n---\n\n### Step 1: Combine first two congruences\nFrom \\( x \\equiv 2 \\pmod{3} \\) and \\( x \\equiv 3 \\pmod{5} \\):\n\nLet \\( x = 3k + 2 \\).  \nSubstitute into second: \\( 3k + 2 \\equiv 3 \\pmod{5} \\)  \nSo \\( 3k \\equiv 1 \\pmod{5} \\).\n\nThe inverse of 3 mod 5 is 2 (since \\( 3 \\times 2 = 6 \\equiv 1 \\)).  \nMultiply both sides by 2: \\( k \\equiv 2 \\pmod{5} \\).\n\nSo \\( k = 5m + 2 \\).  \nThen \\( x = 3(5m + 2) + 2 = 15m + 8 \\).\n\nThus \\( x \\equiv 8 \\pmod{15} \\).\n\n---\n\n### Step 2: Combine with third congruence\nWe have \\( x \\equiv 8 \\pmod{15} \\) and \\( x \\equiv 2 \\pmod{7} \\).\n\nLet \\( x = 15m + 8 \\).  \nSubstitute into mod 7: \\( 15m + 8 \\equiv 2 \\pmod{7} \\).  \n15 \u2261 1 mod 7, 8 \u2261 1 mod 7, so:\n\n\\( 1m + 1 \\equiv"
+    },
+    "prose_arch": {
+      "pass": true,
+      "completion_tokens": 256,
+      "decode_tok_s": 176.14,
+      "text_head": "# PCIe Gen4 Switch Topologies vs. Tensor/Pipeline Parallelism on 8-GPU Ampere Servers Without NVLink\n\n## 1. The Hardware Baseline\n\nOn an 8-GPU Ampere server **without NVLink** (e.g., PCIe-only A100/H100-class nodes, or A30/A10 configuration",
+      "text_full": "# PCIe Gen4 Switch Topologies vs. Tensor/Pipeline Parallelism on 8-GPU Ampere Servers Without NVLink\n\n## 1. The Hardware Baseline\n\nOn an 8-GPU Ampere server **without NVLink** (e.g., PCIe-only A100/H100-class nodes, or A30/A10 configurations), every GPU-to-GPU transfer traverses:\n\n- **PCIe Gen4 x16**: ~32 GB/s per direction per link (\u224864 GB/s bidirectional), ~256 ns base latency per hop.\n- **A PCIe switch** (typically a PLX/Broadcom or Microchip Gen4 switch) that fans out the 8 GPUs across a limited number of CPU root complexes (often 2\u20134 x16 uplinks to the host).\n\nThe switch topology matters because it determines **how many switch hops** separate any GPU pair and whether traffic between two GPUs shares an uplink. Typical layouts:\n\n| Topology | GPU-to-GPU hop count | Bisection behavior |\n|---|---|---|\n| Single Gen4 switch, 8 downstream x16 | 1 switch hop for all pairs | Full bisection within switch; uplink to CPU is the bottleneck only for host traffic |\n| Two switches ("
+    }
+  },
+  "cold_prefill": {
+    "16k": {
+      "prompt_tokens": 23874,
+      "cached_tokens": 0,
+      "ttft_s": 6.482,
+      "prefill_tok_s": 3683.2,
+      "needle_pass": true,
+      "reply": "OMEGA-9DA7317D"
+    },
+    "40k": {
+      "prompt_tokens": 59620,
+      "cached_tokens": 0,
+      "ttft_s": 16.699,
+      "prefill_tok_s": 3570.3,
+      "needle_pass": true,
+      "reply": "OMEGA-7FCDAB26"
+    }
+  },
+  "decode": {
+    "code": {
+      "c1": {
+        "concurrency": 1,
+        "total_completion_tokens": 256,
+        "wall_s": 1.315,
+        "agg_wall_tok_s": 194.6,
+        "sum_decode_tok_s": 210.1,
+        "per_seq_decode_tok_s": 210.1
+      },
+      "c4": {
+        "concurrency": 4,
+        "total_completion_tokens": 1024,
+        "wall_s": 1.833,
+        "agg_wall_tok_s": 558.6,
+        "sum_decode_tok_s": 626.2,
+        "per_seq_decode_tok_s": 156.6
+      },
+      "c8": {
+        "concurrency": 8,
+        "total_completion_tokens": 2048,
+        "wall_s": 2.405,
+        "agg_wall_tok_s": 851.4,
+        "sum_decode_tok_s": 968.9,
+        "per_seq_decode_tok_s": 121.1
+      },
+      "c16": {
+        "concurrency": 16,
+        "total_completion_tokens": 4096,
+        "wall_s": 3.531,
+        "agg_wall_tok_s": 1160.0,
+        "sum_decode_tok_s": 1363.0,
+        "per_seq_decode_tok_s": 85.2
+      }
+    },
+    "prose": {
+      "c1": {
+        "concurrency": 1,
+        "total_completion_tokens": 256,
+        "wall_s": 1.23,
+        "agg_wall_tok_s": 208.1,
+        "sum_decode_tok_s": 220.9,
+        "per_seq_decode_tok_s": 220.9
+      },
+      "c4": {
+        "concurrency": 4,
+        "total_completion_tokens": 1024,
+        "wall_s": 1.739,
+        "agg_wall_tok_s": 588.9,
+        "sum_decode_tok_s": 654.9,
+        "per_seq_decode_tok_s": 163.7
+      },
+      "c8": {
+        "concurrency": 8,
+        "total_completion_tokens": 2048,
+        "wall_s": 2.329,
+        "agg_wall_tok_s": 879.5,
+        "sum_decode_tok_s": 1016.9,
+        "per_seq_decode_tok_s": 127.1
+      },
+      "c16": {
+        "concurrency": 16,
+        "total_completion_tokens": 4096,
+        "wall_s": 3.341,
+        "agg_wall_tok_s": 1226.0,
+        "sum_decode_tok_s": 1457.1,
+        "per_seq_decode_tok_s": 91.1
+      }
+    }
+  }
+}

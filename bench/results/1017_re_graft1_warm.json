@@ -1,0 +1,116 @@
+{
+  "label": "1017_re_hyb6mx_graft1_warm",
+  "model": "dsv41-flash",
+  "timestamp": "2026-12-16T13:22:08-0800",
+  "canaries": {
+    "code_tarjan": {
+      "pass": true,
+      "completion_tokens": 256,
+      "decode_tok_s": 283.43,
+      "text_head": "```python\nfrom typing import List\n\n\ndef tarjan_scc(graph: List[List[int]]) -> List[List[int]]:\n    \"\"\"\n    Tarjan's strongly connected components algorithm using iterative DFS.\n\n    Args:\n        graph: adjacency list where graph[v] is a li",
+      "text_full": "```python\nfrom typing import List\n\n\ndef tarjan_scc(graph: List[List[int]]) -> List[List[int]]:\n    \"\"\"\n    Tarjan's strongly connected components algorithm using iterative DFS.\n\n    Args:\n        graph: adjacency list where graph[v] is a list of neighbors of v.\n\n    Returns:\n        A list of SCCs, each SCC is a list of node indices.\n    \"\"\"\n    n = len(graph)\n    index_counter = 0\n    indices = [-1] * n\n    lowlink = [0] * n\n    on_stack = [False] * n\n    stack: List[int] = []\n    sccs: List[List[int]] = []\n\n    for start in range(n):\n        if indices[start] != -1:\n            continue\n\n        # Each frame: [node, next_neighbor_index]\n        call_stack = [[start, 0]]\n        indices[start] = lowlink[start] = index_counter\n        index_counter += 1\n        stack.append(start)\n        on_stack[start] = True\n\n        while call_stack:\n            v, i = call_stack[-1]\n\n            if i < len(graph[v]):\n                w = graph[v][i]\n                call_stack[-1][1] +="
+    },
+    "math_CRT": {
+      "pass": false,
+      "completion_tokens": 384,
+      "decode_tok_s": 353.62,
+      "text_head": "We need to solve the system of congruences:\n\n\\[\n\\begin{cases}\nx \\equiv 2 \\pmod{3} \\\\\nx \\equiv 3 \\pmod{5} \\\\\nx \\equiv 2 \\pmod{7} \\\\\nx \\equiv 4 \\pmod{11}\n\\end{cases}\n\\]\n\n---\n\n### Step 1: Combine first two congruences\nFrom \\(x \\equiv 2 \\pmod{3",
+      "text_full": "We need to solve the system of congruences:\n\n\\[\n\\begin{cases}\nx \\equiv 2 \\pmod{3} \\\\\nx \\equiv 3 \\pmod{5} \\\\\nx \\equiv 2 \\pmod{7} \\\\\nx \\equiv 4 \\pmod{11}\n\\end{cases}\n\\]\n\n---\n\n### Step 1: Combine first two congruences\nFrom \\(x \\equiv 2 \\pmod{3}\\) and \\(x \\equiv 3 \\pmod{5}\\):\n\nLet \\(x = 3a + 2\\).  \nSubstitute into second: \\(3a + 2 \\equiv 3 \\pmod{5}\\)  \n\\(\\Rightarrow 3a \\equiv 1 \\pmod{5}\\)  \nMultiply inverse of 3 mod 5 (which is 2): \\(a \\equiv 2 \\pmod{5}\\)  \nSo \\(a = 5b + 2\\).\n\nThen \\(x = 3(5b + 2) + 2 = 15b + 8\\).  \nSo \\(x \\equiv 8 \\pmod{15}\\).\n\n---\n\n### Step 2: Combine with third congruence\nWe have \\(x \\equiv 8 \\pmod{15}\\) and \\(x \\equiv 2 \\pmod{7}\\).\n\nLet \\(x = 15b + 8\\).  \nSubstitute into mod 7: \\(15b + 8 \\equiv 2 \\pmod{7}\\)  \n15 \u2261 1 mod 7, 8 \u2261 1 mod 7, so: \\(1b + 1 \\equiv 2 \\pmod{7}\\)  \n\\(\\Rightarrow b \\equiv 1 \\pmod{7}\\)  \nSo \\(b = 7c + 1\\).\n\nThen \\(x = 15(7c + 1) + 8 = "
+    },
+    "prose_arch": {
+      "pass": true,
+      "completion_tokens": 256,
+      "decode_tok_s": 159.95,
+      "text_head": "# PCIe Gen4 Switch Topologies vs. Tensor/Pipeline Parallelism on 8-GPU Ampere Servers Without NVLink\n\n## 1. The Hardware Baseline\n\nOn an 8-GPU Ampere server **without NVLink** (e.g., PCIe-only A100/H100 variants, or A30/A10 configurations),",
+      "text_full": "# PCIe Gen4 Switch Topologies vs. Tensor/Pipeline Parallelism on 8-GPU Ampere Servers Without NVLink\n\n## 1. The Hardware Baseline\n\nOn an 8-GPU Ampere server **without NVLink** (e.g., PCIe-only A100/H100 variants, or A30/A10 configurations), every GPU-to-GPU transfer traverses:\n\n- **PCIe Gen4 x16**: ~32 GB/s per direction per GPU (~64 GB/s bidirectional)\n- **A PCIe switch fabric** (typically 2\u20134 PLX/Broadcom switches) that fans 8 GPUs into a tree of x16 links\n- **Host bridges / CPU root complexes** for cross-switch traffic\n\nThe critical property: **bisection bandwidth is shared**. If all 8 GPUs simultaneously exchange data, aggregate bandwidth is bounded by the switch uplinks and root complex \u2014 often **~100\u2013200 GB/s aggregate**, not 8\u00d732 GB/s. Latency per hop is ~1\u20132 \u00b5s (switch) plus DMA setup, and **all-reduce over PCIe is typically 3\u20135\u00d7 slower than NVLink** for the same message size.\n\nThis asymmetry \u2014 high per-link bandwidth but"
+    }
+  },
+  "cold_prefill": {
+    "16k": {
+      "prompt_tokens": 23877,
+      "cached_tokens": 0,
+      "ttft_s": 6.466,
+      "prefill_tok_s": 3692.5,
+      "needle_pass": true,
+      "reply": "OMEGA-2CB937A9"
+    },
+    "40k": {
+      "prompt_tokens": 59617,
+      "cached_tokens": 0,
+      "ttft_s": 15.996,
+      "prefill_tok_s": 3726.9,
+      "needle_pass": true,
+      "reply": "OMEGA-21AD87F1"
+    }
+  },
+  "decode": {
+    "code": {
+      "c1": {
+        "concurrency": 1,
+        "total_completion_tokens": 256,
+        "wall_s": 1.483,
+        "agg_wall_tok_s": 172.6,
+        "sum_decode_tok_s": 185.1,
+        "per_seq_decode_tok_s": 185.1
+      },
+      "c4": {
+        "concurrency": 4,
+        "total_completion_tokens": 1024,
+        "wall_s": 1.807,
+        "agg_wall_tok_s": 566.8,
+        "sum_decode_tok_s": 634.9,
+        "per_seq_decode_tok_s": 158.7
+      },
+      "c8": {
+        "concurrency": 8,
+        "total_completion_tokens": 2048,
+        "wall_s": 2.592,
+        "agg_wall_tok_s": 790.2,
+        "sum_decode_tok_s": 929.9,
+        "per_seq_decode_tok_s": 116.2
+      },
+      "c16": {
+        "concurrency": 16,
+        "total_completion_tokens": 4096,
+        "wall_s": 3.792,
+        "agg_wall_tok_s": 1080.0,
+        "sum_decode_tok_s": 1329.8,
+        "per_seq_decode_tok_s": 83.1
+      }
+    },
+    "prose": {
+      "c1": {
+        "concurrency": 1,
+        "total_completion_tokens": 256,
+        "wall_s": 1.296,
+        "agg_wall_tok_s": 197.5,
+        "sum_decode_tok_s": 211.2,
+        "per_seq_decode_tok_s": 211.2
+      },
+      "c4": {
+        "concurrency": 4,
+        "total_completion_tokens": 1024,
+        "wall_s": 1.779,
+        "agg_wall_tok_s": 575.7,
+        "sum_decode_tok_s": 651.3,
+        "per_seq_decode_tok_s": 162.8
+      },
+      "c8": {
+        "concurrency": 8,
+        "total_completion_tokens": 2048,
+        "wall_s": 2.532,
+        "agg_wall_tok_s": 808.9,
+        "sum_decode_tok_s": 963.2,
+        "per_seq_decode_tok_s": 120.4
+      },
+      "c16": {
+        "concurrency": 16,
+        "total_completion_tokens": 4096,
+        "wall_s": 3.477,
+        "agg_wall_tok_s": 1177.9,
+        "sum_decode_tok_s": 1434.8,
+        "per_seq_decode_tok_s": 89.7
+      }
+    }
+  }
+}

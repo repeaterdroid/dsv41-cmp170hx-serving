@@ -1,0 +1,67 @@
+THIRD-PARTY NOTICES & UPSTREAM ATTRIBUTIONS
+===========================================
+
+This serving stack (`repeaterdroid/dsv41-cmp170hx-serving`) builds directly on
+several open-source projects, custom CUDA kernel libraries, and community
+model/overlay releases. Their copyright and license notices are preserved below.
+
+-------------------------------------------------------------------------------
+1. Morrowmake/dsv41-flash-cmp170hx-recipe (MIT License)
+-------------------------------------------------------------------------------
+Upstream foundation for rootless OCI image assembly (`vllm-cmp170hx`), SM80
+GA100 plugin (`vllm_sm80`), PCIe Gen4 P2P copy-engine ring all-reduce,
+`os.pread` host-SSD Engram table streaming (`engram_placement.sh`), P2P probe
+(`p2p_probe.cu`, `p2p_check.py`), and `4x`/`8x` CMP 170HX serving orchestration.
+Source: https://github.com/Morrowmake/dsv41-flash-cmp170hx-recipe
+Copyright (c) 2026 Morrowmake (MIT License).
+
+-------------------------------------------------------------------------------
+2. HalfVulpes/Deepinfer-SM80 (Apache-2.0 / MIT)
+-------------------------------------------------------------------------------
+SM80 Ampere native Stream-K / Split-K dense MXFP8 (`_dsv41_dense_mxfp8.so`),
+MXFP4 routed-expert decode & split prefill (`_dsv4_moe_C.abi3.so`), and Split-K
+grouped MXFP8 `wo_a` (`_dsv41_r2_C.abi3.so`) CUDA kernels grafted via
+`tools/install_deepinfer_graft.py` with SM-count-agnostic (`70-108 SM`) runtime
+dispatch across heterogeneous CMP 170HX and A100 GPUs.
+Source: https://github.com/HalfVulpes/Deepinfer-SM80
+
+-------------------------------------------------------------------------------
+3. jasontitus/dsv41-loop-eval — `dsv41_loop` vLLM General Plugin (MIT License)
+-------------------------------------------------------------------------------
+Zero-fork `vLLM` general plugin (`vllm_loop/`) providing recurrent core-layer
+execution (`L24-35`, coda `L36-39`), extended in this repository with:
+  - `--t1-only` / `DSV41_LOOP_T1_FOLD=1` zero-overhead BF16 weight folding for
+    single-pass SFT + Step-RPO checkpoints (`DeepSeek-V4.1-Flash-1017-RE`)
+  - `--dynamic-loop` / `DSV41_LOOP_DYNAMIC_DEPTH=1` OpenAI-protocol per-request
+    loop depth (`T=0..3`) with per-depth CUDA graph capture and APC cache salts.
+Source: https://github.com/jasontitus/dsv41-loop-eval
+
+-------------------------------------------------------------------------------
+4. darkmaniac7 — `S4b` Unified DSpark Drafter & `OU` Overlays (MIT License)
+-------------------------------------------------------------------------------
+Zero-copy index-delta overlays for official `deepseek-ai/DeepSeek-V4.1-Flash-1214`
+supported by `tools/assemble_1214_serve_view.py`:
+  - `overlay-s4b-drafter.safetensors` (`s4b-index-delta.json`): S4b unified
+    `K=5..9` DSpark drafter adaptation across `mtp.0..2` (`2,386` tensors,
+    384 MXFP4 routed experts + 9-position confidence_head calibration, MIT).
+  - `overlay-ou.safetensors` (`ou-index-delta.json`): OpenUncensored FP8 E4M3
+    basis projection edit (`OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored`)
+    with UE8M0 `[32,32]` block scales and unbiased stochastic rounding.
+
+-------------------------------------------------------------------------------
+5. FITQ 1.0 SyAv & EXL3 Quantized Shards and vLLM / ExLlamaV3 Kernels
+-------------------------------------------------------------------------------
+  - `Mbelli1/DeepSeek-V4.1-Flash-1017-FITQ-3.0bpw` (`FITQ 1.0 SyAv`, Codebook 5,
+    `3.00 bpw` routed-expert shards used by `hyb6mx-34t3` and `fitq` assemblers)
+  - `LibertAIDAI/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw` (`EXL3 2.9 bpw` target &
+    `mtp.0..2` draft shards)
+  - Upstream `vllm-project/vllm` (Apache-2.0 License) and ExLlamaV3 / Marlin
+    CUDA kernels (`patches/native/fitq/src/csrc`).
+
+-------------------------------------------------------------------------------
+6. DeepGEMM Attention Reference (MIT License)
+-------------------------------------------------------------------------------
+The engine's `fp8_paged_mqa_logits_torch` reference is adapted from DeepGEMM
+through upstream vLLM's `rocm_aiter_mla_sparse.py`.
+Source: https://github.com/vllm-project/DeepGEMM/tree/e1f418c2a4f20818221f6b0e578b4c2f634d4c3f
+Copyright (c) 2025 DeepSeek (MIT License — full text in `docker/THIRD_PARTY_NOTICES`).
