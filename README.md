@@ -3,7 +3,7 @@
 Production `vLLM` + SM80 CUDA serving stack for running full-scale **`DeepSeek-V4.1-Flash`** (`1017-RE` Agentic SFT/Step-RPO, `1017` `hyb6mx-34t3` / `FITQ-3.0bpw` / `EXL3-2.9bpw`, and official `1214` `40×` Native `MXFP4` + `S4b` DSpark Drafter) at **`131,072`-token context** on a **single PCIe-only `8× NVIDIA CMP 170HX` node** (`GA100` `SM80`, `8 GB HBM2e × 8 = 64 GB` total VRAM, zero NVLink).
 
 - **`294.4 tok/s` (`c = 1`) / `892.2 tok/s` (`c = 8`) at just `180 W/card` (`1,440 W` total)** on official `40×` Native `MXFP4` `DeepSeek-V4.1-Flash-1214` + zero-VRAM `S4b` DSpark drafter (`957.2 tok/s` @ `200 W/card`), with **`2.41M` `FP8` MLA KV tokens** (`18.4×` full `131K` concurrency).
-- **`257.5 tok/s` (`c = 1`) / `874.1 tok/s` (`c = 8`) / `1,457.1 tok/s` (`c = 16`)** on **`DeepSeek-V4.1-Flash-1017-RE`** (`hyb6mx-34t3` `3.19 bpw`) via **zero-overhead `T = 1` `BF16` weight folding** (`DSV41_LOOP_T1_FOLD=1`), delivering **Opus 5.5 / Gemini 4 Hydrogen parity (`90.6%`) on `Cusp-52 RE-32`** with **0.0% serving latency penalty** vs stock weights.
+- **`257.5 tok/s` (`c = 1`) / `874.1 tok/s` (`c = 8`) / `1,457.1 tok/s` (`c = 16`)** on **`DeepSeek-V4.1-Flash-1017-RE`** (`hyb6mx-34t3` `3.19 bpw`) via **zero-overhead `T = 1` `BF16` weight folding** (`DSV41_LOOP_T1_FOLD=1`), delivering **Opus 5.5 / Gemini 4 Hydrogen parity on Full `Cusp-52` (`47/52 = 90.4%`, `RE-32 90.6%`)** and **`58/120` `v0.4` (`18/30 = 60.0%` `Console-Shader-Bench`, `+23.3 pp` vs Stock)** with **0.0% serving latency penalty** vs stock weights.
 - **`3,726.9 tok/s` cold uncached `40K` prefill (`+4.4%`)** with the optional SM-count-agnostic (`70–108 SM`) **`Deepinfer-SM80` v0.2** CUDA kernel graft (`--deepinfer-graft`).
 
 ---
@@ -13,7 +13,7 @@ Production `vLLM` + SM80 CUDA serving stack for running full-scale **`DeepSeek-V
 | Component | Repository / Artifact | Release / Version |
 | :--- | :--- | :--- |
 | **Model Weights & Card (`1017-RE`)** | [`Gnasherrr/DeepSeek-V4.1-Flash-1017-RE`](https://huggingface.co/Gnasherrr/DeepSeek-V4.1-Flash-1017-RE) | Hugging Face Weights |
-| **SFT / Step-RPO Recipe & 14-Suite Evaluation** | [`repeaterdroid/dsv41-flash-re`](https://github.com/repeaterdroid/dsv41-flash-re) | [`v1.0-1017-re`](https://github.com/repeaterdroid/dsv41-flash-re/releases/tag/v1.0-1017-re) |
+| **SFT / Step-RPO Recipe & 17-Suite Evaluation** | [`repeaterdroid/dsv41-flash-re`](https://github.com/repeaterdroid/dsv41-flash-re) | [`v1.0-1017-re`](https://github.com/repeaterdroid/dsv41-flash-re/releases/tag/v1.0-1017-re) |
 | **`8× CMP 170HX` Unified Serving Stack** *(this repo)* | [`repeaterdroid/dsv41-cmp170hx-serving`](https://github.com/repeaterdroid/dsv41-cmp170hx-serving) | [`v1.0.0`](https://github.com/repeaterdroid/dsv41-cmp170hx-serving/releases/tag/v1.0.0) |
 | **Agentic Reverse-Engineering & Shader Benchmark** | [`repeaterdroid/frontier-re-agent-bench`](https://github.com/repeaterdroid/frontier-re-agent-bench) | [`v0.4`](https://github.com/repeaterdroid/frontier-re-agent-bench/releases/tag/v0.4) |
 | **Host Dynamic GPU Power-Pool Daemon** | [`repeaterdroid/gpu-power-pool`](https://github.com/repeaterdroid/gpu-power-pool) | Companion Hardware Tool |
@@ -109,10 +109,10 @@ We pair this serving stack with two host-level utilities:
 
 ### 4. Quantization Flavors & Quality Reference (`8× CMP 170HX`)
 
-| `--quant-flavor` | Checkpoint Layout | Avg Routed `bpw` | Highlight Benchmarks *(full 14-suite report in [`dsv41-flash-re`](https://github.com/repeaterdroid/dsv41-flash-re))* |
+| `--quant-flavor` | Checkpoint Layout | Avg Routed `bpw` | Highlight Benchmarks *(full 17-suite report in [`dsv41-flash-re`](https://github.com/repeaterdroid/dsv41-flash-re))* |
 | :--- | :--- | :---: | :--- |
-| **`hyb6mx`** *(1017 Default)* | `6×` Native MXFP4 (`L09,24..26,28,29`) + `34×` FITQ `3.0 bpw` + exact FP8 | **`3.19 bpw`** | **`1017-RE`:** `65.0%` `agy_120`, **`90.6%` `Cusp-52 RE-32`** (ties Opus 5.5), **`67.4%` `TB2`**, **`100%` `AIME 2025`**, **`100%` `RULER 128K`** |
-| **`mxfp4-1214`** *(1214 Default)* | Official `40×` Native MXFP4 + FP8 + `S4b` / `OU` zero-copy overlays | **`4.25 bpw`** | **`1214` Base:** **`93.7%` `LCB v6 Full`** (`95.0%` `all33`), **`100%` `AIME 2025`**, **`100%` `RULER 16K–128K`**, `91.4%` `GSM8K`, `2.41M` KV tokens |
+| **`hyb6mx`** *(1017 Default)* | `6×` Native MXFP4 (`L09,24..26,28,29`) + `34×` FITQ `3.0 bpw` + exact FP8 | **`3.19 bpw`** | **`1017-RE`:** **`47/52 (90.4%)` Full `Cusp-52`** (ties Opus 5.5), **`58/120` `v0.4`** (**`18/30` `CSB`**, `+23.3 pp` vs Stock), `65.0%` `v0.3`, **`67.4%` `TB2`**, **`100%` `AIME 2025`**, **`100%` `RULER 128K`** |
+| **`mxfp4-1214`** *(1214 Default)* | Official `40×` Native MXFP4 + FP8 + `S4b` / `OU` zero-copy overlays | **`4.25 bpw`** | **`1214` Base:** **`60/120 (50.0%)` `v0.4`** (**`19/30` `CSB`**, `10/12` RDNA2), **`93.7%` `LCB v6 Full`** (`95.0%` `all33`), **`100%` `AIME 2025`**, **`100%` `RULER 16K–128K`**, `91.4%` `GSM8K`, `2.41M` KV tokens |
 | **`fitq`** | `40×` FITQ 1.0 SyAv (`Codebook = 5`, `3.00 bpw`) + exact FP8 | `3.00 bpw` | Maximum KV headroom on `1017` checkpoints with custom SM80 `_exl3_fitq.abi3.so` kernels |
 | **`exl3`** | `40×` EXL3 (`Codebook = 2`, `2.90 bpw`) + exact FP8 | `2.90 bpw` | Upstream baseline hybrid format (`./start.sh` / `docker compose up`) |
 
